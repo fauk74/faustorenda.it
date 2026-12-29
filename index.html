@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fausto Renda — Tiamat: Cosmogonia di una crepa</title>
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --surface: #141418;
+      --ink: #ece8e1;
+      --muted: #a6a098;
+      --hairline: rgba(236, 232, 225, 0.14);
+      --gold: #c9a24b;
+      --cobalt: #2f5fa8;
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .progress-wrap {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: rgba(255,255,255,0.06);
+      z-index: 50;
+    }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--cobalt), var(--gold));
+      transition: width 0.18s ease-out;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 6vw;
+      background: rgba(12, 12, 14, 0.84);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .brand {
+      font-family: var(--serif); font-size: 1.15rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none;
+    }
+    nav { display: flex; gap: 1.4rem; font-size: 0.85rem; color: var(--muted); }
+    nav a {
+      color: inherit; text-decoration: none;
+      border-bottom: 1px solid transparent; padding-bottom: 2px;
+    }
+    nav a:hover, nav a.active { color: var(--ink); border-bottom-color: var(--gold); }
+
+    /* Hero con immagine di sfondo velata */
+    .hero {
+      min-height: 82vh;
+      display: grid; place-items: center; text-align: center;
+      padding: 5rem 6vw 4rem;
+      background:
+        linear-gradient(to bottom, rgba(12,12,14,0.68), rgba(12,12,14,0.92)),
+        url("faustorenda_img/crepa.jpg") center / cover no-repeat,
+        var(--bg);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      line-height: 1.05; margin: 0 0 1.2rem;
+    }
+    .quote {
+      font-family: var(--serif); font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      color: var(--muted); max-width: 42rem; margin: 0 auto 2rem;
+    }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 2.2rem; }
+    .btn {
+      display: inline-block; padding: 0.82rem 1.5rem;
+      border: 1px solid var(--gold); color: var(--ink);
+      text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--gold); color: #0c0c0e; }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 0 6vw; }
+    .chapter {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--hairline);
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem; align-items: start;
+    }
+    .chapter-tag {
+      font-size: 0.75rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      margin: 0 0 1rem; line-height: 1.15;
+    }
+    .lead { color: var(--muted); margin: 0 0 2rem; font-size: 0.98rem; }
+
+    .works { display: grid; gap: 1.3rem; }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 1rem;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 1.15rem;
+      align-items: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .work-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .thumb {
+      width: 112px; height: 112px;
+      object-fit: cover;
+      background: #08080a;
+      display: block;
+    }
+    .work-title { font-family: var(--serif); font-size: 1.45rem; margin: 0 0 0.2rem; }
+    .work-spec { font-size: 0.8rem; color: var(--gold); margin-bottom: 0.45rem; }
+    .work-note { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+    .aside-box {
+      position: sticky; top: 5.5rem;
+      background: var(--surface);
+      border-left: 2px solid var(--cobalt);
+      padding: 1.6rem;
+    }
+    .aside-label {
+      font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
+    }
+    .aside-quote { font-family: var(--serif); font-style: italic; font-size: 1.22rem; margin: 0 0 1rem; }
+    .aside-author { font-size: 0.84rem; color: var(--gold); }
+
+    dialog {
+      max-width: 680px; width: calc(100% - 2rem);
+      background: #131317; color: var(--ink);
+      border: 1px solid var(--hairline); padding: 1.8rem;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem; border-bottom: 1px solid var(--hairline);
+      padding-bottom: 0.8rem; margin-bottom: 1.2rem;
+    }
+    .modal-img {
+      width: 100%; max-height: 55vh;
+      object-fit: contain; background: #070709;
+      margin-bottom: 1.2rem; display: block;
+    }
+    .close-btn {
+      background: none; border: 1px solid var(--hairline);
+      color: var(--ink); padding: 0.35rem 0.75rem; cursor: pointer;
+    }
+
+    footer {
+      max-width: 1080px; margin: 0 auto;
+      padding: 3.5rem 6vw 4.5rem; color: var(--muted); font-size: 0.86rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    }
+html, body {
+      overflow-x: hidden;
+    }
+    a, button, .work-card {
+      -webkit-tap-highlight-color: rgba(201, 162, 75, 0.18);
+    }
+    .hero {
+      min-height: 82svh;
+    }
+@media (max-width: 820px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.85rem 5vw;
+      }
+      .brand {
+        font-size: 1rem;
+      }
+      nav {
+        width: 100%;
+        gap: 1.1rem;
+        font-size: 0.8rem;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.15rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+      nav a {
+        padding: 0.35rem 0;
+        flex: 0 0 auto;
+      }
+
+      .hero {
+        min-height: 76svh;
+        padding: 3.5rem 5vw 3rem;
+      }
+      .btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+        padding: 0.9rem 1.2rem;
+      }
+
+      main {
+        padding: 0 5vw;
+      }
+      .chapter {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3.5rem 0;
+      }
+      .aside-box {
+        position: static;
+        padding: 1.25rem;
+      }
+
+      .work-card {
+        grid-template-columns: 92px 1fr;
+        gap: 0.9rem;
+        padding: 0.85rem;
+      }
+      .thumb {
+        width: 92px;
+        height: 92px;
+      }
+
+      dialog {
+        width: calc(100% - 1rem);
+        max-height: 92svh;
+        overflow-y: auto;
+        padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        border-radius: 6px;
+      }
+      .modal-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      .close-btn {
+        align-self: flex-end;
+        min-height: 44px;
+        padding: 0.5rem 1.1rem;
+      }
+      .modal-img {
+        max-height: 46svh;
+      }
+
+      footer {
+        padding: 2.5rem 5vw calc(3rem + env(safe-area-inset-bottom));
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+    }
+
+    /* Schermi molto piccoli */
+    @media (max-width: 460px) {
+      .work-card {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .thumb {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+      }
+    }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+  <header>
+    <a class="brand" href="#top">Fausto Renda</a>
+    <nav aria-label="Percorso guidato">
+      <a href="#stazione-1">I. Crepa</a>
+      <a href="#stazione-2">II. Crollo</a>
+      <a href="#stazione-3">III. Mito</a>
+      <a href="#stazione-4">IV. Soglia</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <div class="eyebrow">Esperienza guidata · www.faustorenda.it</div>
+      <h1>Tiamat<br/>Cosmogonia di una crepa</h1>
+      <p class="quote">
+        “Avevo compreso che la bellezza non è che una porta, e che dietro quella porta vi è una saggezza più antica del mondo visibile.”
+      </p>
+      <div class="meta">Ex Liceo Gargallo, Via T. Gargallo 19, Siracusa · 6–28 giugno 2026</div>
+      <a class="btn" href="#stazione-1">Inizia il percorso</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="chapter" id="stazione-1">
+      <div>
+        <div class="chapter-tag">Stazione I · L’origine fratturata</div>
+        <h2>La crepa come principio generativo</h2>
+        <p class="lead">
+          Il percorso si apre dove la materia non nasconde la frattura, ma la trasforma in luce, ossidazione e oro.
+        </p>
+        <div class="works">
+          <article class="work-card" data-work="crepa">
+            <img class="thumb" src="faustorenda_img/crepa.jpg" alt="Crepa" />
+            <div>
+              <h3 class="work-title">Crepa</h3>
+              <div class="work-spec">2026 · Ceramica sperimentale raku e mosaico oro · 35×35×4 cm</div>
+              <p class="work-note">L’oro attraversa la rottura come dichiarazione di senso, non come copertura.</p>
+            </div>
+          </article>
+          <article class="work-card" data-work="epifania">
+            <img class="thumb" src="faustorenda_img/epifania.jpg" alt="Epifania" />
+            <div>
+              <h3 class="work-title">Epifania</h3>
+              <div class="work-spec">2026 · Ceramica sperimentale raku e mosaico oro · 26×26×10 cm</div>
+              <p class="work-note">Un varco luminoso inciso nella densità ignea della superficie.</p>
+            </div>
+          </article>
+          <article class="work-card" data-work="catarsi">
+            <img class="thumb" src="faustorenda_img/catarsi.jpg" alt="Catarsi" />
+            <div>
+              <h3 class="work-title">Catarsi</h3>
+              <div class="work-spec">2026 · Ceramica sperimentale raku e mosaico oro · 21×17×13 cm</div>
+              <p class="work-note">Stratificazione metallica e frammenti aurei lungo una verticalità ferita.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside class="aside-box">
+        <div class="aside-label">Nota curatoriale</div>
+        <p class="aside-quote">
+          “La crepa non è più limite ma origine: il punto in cui la materia si apre e rende possibile l’emergere della forma.”
+        </p>
+        <div class="aside-author">Mario Lentini · Curatore</div>
+      </aside>
+    </section>
+
+    <section class="chapter" id="stazione-2">
+      <div>
+        <div class="chapter-tag">Stazione II · La prova del corpo</div>
+        <h2>Collassi, vertebre e materia viva</h2>
+        <p class="lead">
+          Le opere registrano lo shock termico, l’attrito e la memoria geologica della malattia trasformata in architettura.
+        </p>
+        <div class="works">
+          <article class="work-card" data-work="tiamat">
+            <img class="thumb" src="faustorenda_img/tiamat.jpg" alt="Tiamat" />
+            <div>
+              <h3 class="work-title">Tiamat</h3>
+              <div class="work-spec">2025 · Ceramica sperimentale raku · 37×25×13 cm</div>
+              <p class="work-note">Una creatura liminale che emerge dalle vertebre, non per essere uccisa ma riconosciuta.</p>
+            </div>
+          </article>
+          <article class="work-card" data-work="crollo">
+            <img class="thumb" src="faustorenda_img/crollo.jpg" alt="Crollo" />
+            <div>
+              <h3 class="work-title">Crollo &amp; Crollo 3</h3>
+              <div class="work-spec">2025–2026 · Ceramica sperimentale raku · 26×15×12 / 21×29×29 cm</div>
+              <p class="work-note">Spire compresse e cavità interne segnate dal fumo e dalla riduzione.</p>
+            </div>
+          </article>
+          <article class="work-card" data-work="comfortably">
+            <img class="thumb" src="faustorenda_img/comfortably-numb-dettaglio.jpg" alt="Comfortably Numb" />
+            <div>
+              <h3 class="work-title">Comfortably Numb</h3>
+              <div class="work-spec">2025/2026 · Raku e maiolica, composizione 5 pezzi · 60×40×40 cm</div>
+              <p class="work-note">Un dialogo fragile con la misura e la memoria del chiostro di Monreale.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside class="aside-box">
+        <div class="aside-label">Voce dell’artista</div>
+        <p class="aside-quote">
+          “Domare il Drago non significa eliminarlo, ma riconoscerne la presenza e stabilire un equilibrio fragile, sempre in divenire.”
+        </p>
+        <div class="aside-author">Fausto Renda</div>
+      </aside>
+    </section>
+
+    <section class="chapter" id="stazione-3">
+      <div>
+        <div class="chapter-tag">Stazione III · Il cobalto e il mito</div>
+        <h2>Eroi sospesi e figure del limite</h2>
+        <p class="lead">
+          Maioliche profonde e smalti cerulei rileggono il mito fuori dalla retorica del trionfo.
+        </p>
+        <div class="works">
+          <article class="work-card" data-work="ettore">
+            <img class="thumb" src="faustorenda_img/ettore.jpg" alt="Ettore" />
+            <div>
+              <h3 class="work-title">Ettore</h3>
+              <div class="work-spec">2025 · Maiolica · 39×37×25 cm</div>
+              <p class="work-note">Eroicità tragica e consapevole, affiancabile in scheda alle fasi in argilla cruda.</p>
+            </div>
+          </article>
+          <article class="work-card" data-work="marduk">
+            <img class="thumb" src="faustorenda_img/marduk-e-tiamat.jpg" alt="Marduk e Tiamat" />
+            <div>
+              <h3 class="work-title">Marduk e Tiamat</h3>
+              <div class="work-spec">2025 · Maiolica · 32×23×2 cm</div>
+              <p class="work-note">Bassorilievo in blu profondo dove caos primordiale e ordine si fronteggiano.</p>
+            </div>
+          </article>
+          <article class="work-card" data-work="sangiorgio">
+            <img class="thumb" src="faustorenda_img/san-giorgio.jpg" alt="San Giorgio e il Drago" />
+            <div>
+              <h3 class="work-title">San Giorgio e il Drago</h3>
+              <div class="work-spec">2026 · Maiolica · 20×32×26 cm</div>
+              <p class="work-note">Uno sguardo sospeso in cui la distanza tra ferita e controparte si riduce.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside class="aside-box">
+        <div class="aside-label">Fenomenologia &amp; sacro</div>
+        <p class="aside-quote">
+          “Una pratica di resistenza simbolica che preserva la distanza, il limite, l’alterità, il rispetto.”
+        </p>
+        <div class="aside-author">Elèna Privitera · Curatrice</div>
+      </aside>
+    </section>
+
+    <section class="chapter" id="stazione-4">
+      <div>
+        <div class="chapter-tag">Stazione IV · Quiete e soglia</div>
+        <h2>La rifioritura dopo l’attraversamento</h2>
+        <p class="lead">
+          La chiusura del percorso non cancella la memoria del fuoco, ma apre uno spazio di chiarezza.
+        </p>
+        <div class="works">
+          <article class="work-card" data-work="purezza">
+            <img class="thumb" src="faustorenda_img/purezza.jpg" alt="Purezza" />
+            <div>
+              <h3 class="work-title">Purezza</h3>
+              <div class="work-spec">2026 · Maiolica · 32×20×20 cm</div>
+              <p class="work-note">Una corolla bianca che non torna all’innocenza prima del trauma, ma lo trasfigura.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside class="aside-box">
+        <div class="aside-label">Archivio &amp; catalogo</div>
+        <p class="aside-quote">
+          A cura di Luigi Amato, Mario Lentini, Elèna Privitera · Associazione Culturale Morphosis.
+        </p>
+        <div class="aside-author">PDF Catalogo · Biografia · Contatti</div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Fausto Renda</strong> — Scultura ceramica · Siracusa</div>
+    <div>Catalogo <em>Tiamat – Cosmogonia di una crepa</em> (maggio/giugno 2026) · Bozza per <code>www.faustorenda.it</code></div>
+  </footer>
+
+  <dialog id="workDialog">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="mSpec" style="margin-bottom:0.2rem;"></div>
+        <h3 id="mTitle" style="margin:0; font-family:var(--serif); font-size:1.8rem; font-weight:400;"></h3>
+      </div>
+      <button class="close-btn" id="closeDialog" type="button">Chiudi</button>
+    </div>
+    <img id="mImg" class="modal-img" src="" alt="" />
+    <p id="mDesc" style="color:var(--muted); margin:0 0 1rem;"></p>
+    <p id="mExtra" style="font-size:0.86rem; color:var(--gold); margin:0;"></p>
+  </dialog>
+
+  <script>
+    const details = {
+      crepa: {
+        img: "faustorenda_img/crepa.jpg",
+        spec: "2026 · Raku sperimentale e mosaico oro · 35×35×4 cm",
+        desc: "Opera in copertina del catalogo: la frattura centrale accoglie tessere dorate come traccia luminosa di attraversamento.",
+        extra: "Suggerimento scheda web: galleria con vista intera + dettaglio ravvicinato (p. 78)."
+      },
+      epifania: {
+        img: "faustorenda_img/epifania.jpg",
+        spec: "2026 · Raku sperimentale e mosaico oro · 26×26×10 cm",
+        desc: "Contrasto tra crosta ossidata scura e apertura aurea interna.",
+        extra: "Suggerimento scheda web: confronto con Croce Aurea e Catarsi."
+      },
+      catarsi: {
+        img: "faustorenda_img/catarsi.jpg",
+        spec: "2026 · Raku sperimentale e mosaico oro · 21×17×13 cm",
+        desc: "Anelli sovrapposti segnati da riflessi metallici e inserti in oro.",
+        extra: "Suggerimento scheda web: dettaglio del bordo superiore."
+      },
+      tiamat: {
+        img: "faustorenda_img/tiamat.jpg",
+        spec: "2025 · Raku sperimentale · 37×25×13 cm",
+        desc: "L’asse vertebrale genera una figura liminale tra minaccia e metamorfosi.",
+        extra: "Suggerimento scheda web: collegamento diretto al saggio di Mario Lentini."
+      },
+      crollo: {
+        img: "faustorenda_img/crollo.jpg",
+        spec: "2025–2026 · Raku sperimentale",
+        desc: "Ciclo dedicato alla compressione e al collasso strutturale (Crollo, Crollo_2, Crollo_3).",
+        extra: "Suggerimento scheda web: nota per uniformare i titoli in catalogo."
+      },
+      comfortably: {
+        img: "faustorenda_img/comfortably-numb-dettaglio.jpg",
+        spec: "2025/2026 · Raku e maiolica, 5 pezzi · 60×40×40 cm",
+        desc: "Rielaborazione materica e inquieta della misura geometrica del chiostro di Monreale.",
+        extra: "Suggerimento scheda web: verificare la data univoca (2025 vs 2026) prima del build."
+      },
+      ettore: {
+        img: "faustorenda_img/ettore.jpg",
+        spec: "2025 · Maiolica · 39×37×25 cm",
+        desc: "Figura eroica colta nella sospensione della caduta, in dialogo con il testo poetico di Isabella Renda.",
+        extra: "Suggerimento scheda web: sequenza fotografica argilla cruda → smaltatura."
+      },
+      marduk: {
+        img: "faustorenda_img/marduk-e-tiamat.jpg",
+        spec: "2025 · Maiolica · 32×23×2 cm",
+        desc: "Rilievo narrativo in blu intenso dedicato al confronto cosmogonico.",
+        extra: "Suggerimento scheda web: zoom ad alta risoluzione sui dettagli incisi."
+      },
+      sangiorgio: {
+        img: "faustorenda_img/san-giorgio.jpg",
+        spec: "2026 · Maiolica · 20×32×26 cm",
+        desc: "Rilettura non trionfale del mito, in quarta di copertina nel dettaglio.",
+        extra: "Suggerimento scheda web: rimando alla riflessione sull’abisso e sulla soglia."
+      },
+      purezza: {
+        img: "faustorenda_img/purezza.jpg",
+        spec: "2026 · Maiolica · 32×20×20 cm",
+        desc: "Chiusura del percorso espositivo: una forma aperta che custodisce la memoria della crepa.",
+        extra: "Suggerimento scheda web: pulsante finale verso Biografia / Archivio / Crediti."
+      }
+    };
+
+    const dialog = document.getElementById("workDialog");
+    document.querySelectorAll(".work-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const d = details[card.dataset.work];
+        if (!d) return;
+        const title = card.querySelector(".work-title").textContent;
+        document.getElementById("mTitle").textContent = title;
+        document.getElementById("mSpec").textContent = d.spec;
+        document.getElementById("mDesc").textContent = d.desc;
+        document.getElementById("mExtra").textContent = d.extra;
+        const img = document.getElementById("mImg");
+        img.src = d.img;
+        img.alt = title;
+        dialog.showModal();
+      });
+    });
+    document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+    const bar = document.getElementById("progress");
+    const links = [...document.querySelectorAll("nav a")];
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
+
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      const pos = window.scrollY + 180;
+      sections.forEach((sec, i) => {
+        if (!sec) return;
+        const active = pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight;
+        links[i].classList.toggle("active", active);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
